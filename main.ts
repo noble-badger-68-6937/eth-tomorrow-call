@@ -23,6 +23,14 @@ if (ENTRY.length < 1 || ENTRY.length > 600) {
   throw new Error(`entry is ${ENTRY.length} characters, must be 1-600`);
 }
 
+// The judge's brief needs all three parts in the text: a price call, a
+// thesis with a mechanism, and a checkable invalidation level. Fail loudly
+// instead of submitting a text that is missing one.
+for (const part of ['Call:', 'Thesis:', 'Wrong if:']) {
+  if (!ENTRY.includes(part)) throw new Error(`entry is missing ${part}`);
+}
+if (!/\$\d/.test(ENTRY)) throw new Error('entry names no price level');
+
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 // Never delete the output directory itself (EPERM as user 65534 in the
